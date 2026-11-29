@@ -5,7 +5,7 @@ QSIL + Quantum Entanglement Beacon.
 
 **Current public version: QPF v544**
 
-Sanitized minimalist operations console for demonstration of Nested Common Knowledge (C¹⁴⁴) model, formal verification status (Z3 491/491 PROVEN model) and ultra-low latency path model (< 1×10⁻⁴⁸⁵ ns theoretical).
+Sanitized minimalist operations console for demonstration of Nested Common Knowledge (C⁴⁵⁴) model, formal verification status (Z3 491/491 PROVEN model) and ultra-low latency path model (< 1×10⁻⁴⁸⁵ ns theoretical).
 
 ## Public artifacts only
 
@@ -16,7 +16,7 @@ No source code, no internal algorithms, no deploy scripts, no official technical
 
 ## Status
 
-+ Nested CK C¹⁴⁴ + higher-order model
++ Nested CK C⁴⁵⁴ + higher-order model
 + Multi-horizon predictive collapse forecasting (horizon = 373)
 + AF_XDP latency model
 + QSIL information-logic enrichment (285-fold temporal epistemic nesting model)
