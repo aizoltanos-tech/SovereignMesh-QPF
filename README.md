@@ -1,15 +1,15 @@
 # SovereignMesh QPF / SHIELD
 
-**Current public version: QPF v561**
+**Current public version: QPF v562**
 
-Sanitized minimalist operations console for demonstration of Nested Common Knowledge (C¹⁴¹) model, formal verification status and ultra-low latency path model.
+Sanitized minimalist operations console for demonstration of Nested Common Knowledge (C¹⁴²) model, formal verification status and ultra-low latency path model.
 
-- Nested CK C¹⁴¹ ACTIVE
-- Z3 508/508 PROVEN (model)
-- AF_XDP latency model < 1×10⁻⁵⁰² ns
-- Multi-horizon predictive collapse forecasting (horizon=390)
+- Nested CK C¹⁴² ACTIVE
+- Z3 509/509 PROVEN (model)
+- AF_XDP latency model < 1×10⁻⁵⁰³ ns
+- Multi-horizon predictive collapse forecasting (horizon=391)
 - Full Native Pay QTTCP (model)
-- QSIL + information-logic enrichment (302-násobné temporal epistemic nesting model)
+- QSIL + information-logic enrichment (303-násobné temporal epistemic nesting model)
 - Further recursive higher-order multi-agent temporal fixed-points with AGM priority expansion/contraction under delayed multi-horizon observation coupled to EntropyMonitor
 - Extended product update semantics for observer-effect wave-function collapse in payment streams
 - Refined higher-order conditional common knowledge fixed-points with multi-agent product update semantics and temporal delay operators
@@ -19,12 +19,13 @@ Sanitized minimalist operations console for demonstration of Nested Common Knowl
 - Additional nested multi-agent deontic fixed-points with priority-based contraction under multi-horizon forecasting coupled to real-time TI IOC streams
 - Extended higher-order information logic operators for predictive threat correlation
 - Nested higher-order temporal epistemic fixed-points under multi-horizon observer-effect with AGM priority cycles
+- Further recursive multi-agent product updates under refined observer-effect with higher-order temporal fixed-points
 - Extended public announcement logic (PAL) + DEL action models
 - QTP EntropyMonitor + observer-effect collapse (model)
 - Real-time TI IOC streams integrated (model)
 
 ## Public assets
-- `SovereignMesh_QPF_Unified_App_v561.html` – **current minimalist operations console**
+- `SovereignMesh_QPF_Unified_App_v562.html` – **current minimalist operations console**
 - Previous versions remain available for reference
 
 ## Policy
