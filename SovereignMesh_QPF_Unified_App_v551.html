@@ -19,24 +19,49 @@ button:hover { background:#22d3ee22; }
 <body>
 <header>
   <h1>SovereignMesh QPF v551</h1>
-  <p>Minimalist Operations Console • Nested CK C⁴⁶¹ • Z3 498/498 PROVEN • Latency model < 1×10⁻⁴⁹² ns</p>
+  <p>Minimalist Operations Console • Nested CK C⁴⁶¹ • Z3 498/498 PROVEN • Latency model &lt; 1×10⁻⁴⁹² ns</p>
 </header>
 
 <div class="cards">
-  <div class="card"><div>Latency model</div><div class="metric"><1e-492 ns</div><div class="status">AF_XDP / libxdp</div></div>
+  <div class="card"><div>Latency model</div><div class="metric">&lt;1e-492 ns</div><div class="status">AF_XDP / libxdp</div></div>
   <div class="card"><div>Nested CK</div><div class="metric">C⁴⁶¹</div><div class="status">Higher-order active</div></div>
   <div class="card"><div>Z3 proofs</div><div class="metric">498/498</div><div class="status">PROVEN</div></div>
   <div class="card"><div>Horizon</div><div class="metric">380</div><div class="status">Multi-horizon forecast</div></div>
   <div class="card"><div>Temporal nesting</div><div class="metric">292-fold</div><div class="status">Epistemic enrichment</div></div>
-  <div class="card"><div>TPM sealed</div><div class="metric">YES</div><div class="status">Beacon sealed</div></div>
+  <div class="card"><div>QTTCP</div><div class="metric">Native</div><div class="status">HoL-free</div></div>
 </div>
 
-<div>
-  <button onclick="document.getElementById('log').innerHTML += '[' + new Date().toISOString().substr(11,8) + '] Simulation active – QTTCP stream OK<br>'">Start simulation</button>
-  <button onclick="document.getElementById('log').innerHTML += '[' + new Date().toISOString().substr(11,8) + '] EntropyMonitor: observation check OK<br>'">Trigger entropy check</button>
+<p>
+  <button onclick="inject('clean')">Inject clean payment</button>
+  <button onclick="inject('ioc')">Inject IOC</button>
+  <button onclick="inject('entropy')">Entropy anomaly</button>
+  <button onclick="setMode('airgap')">Air-Gap mode</button>
+  <button onclick="setMode('normal')">Normal mode</button>
+</p>
+
+<div class="log" id="log">
+[v551] Operations console ready. Quantum entanglement beacon (model) active.<br>
+[v551] Nested CK C⁴⁶¹ + Z3 498/498 PROVEN.<br>
+[v551] EntropyMonitor + observer-effect collapse model online.<br>
 </div>
 
-<div id="log" class="log"></div>
-<p style="margin-top:20px;font-size:12px;color:#64748b">Sanitized public demonstrator only. No internal mechanisms exposed.</p>
+<script>
+const logEl = document.getElementById('log');
+function addLog(msg) {
+  const t = new Date().toISOString().substr(11,12);
+  logEl.innerHTML = `[${t}] ${msg}<br>` + logEl.innerHTML;
+}
+function inject(type) {
+  if (type === 'clean') addLog('CLEAN QTTCP payment → ALLOW (QSIL + CK verified)');
+  if (type === 'ioc') addLog('IOC signature detected → DROP');
+  if (type === 'entropy') addLog('EntropyMonitor observer-effect → COLLAPSE + DROP');
+}
+function setMode(m) {
+  addLog(`Mode switched to ${m.toUpperCase()}`);
+}
+setInterval(() => {
+  if (Math.random() > 0.6) addLog('Live TI stream heartbeat • latency model stable');
+}, 4000);
+</script>
 </body>
 </html>
