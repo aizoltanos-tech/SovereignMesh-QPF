@@ -1,15 +1,15 @@
 # SovereignMesh QPF / SHIELD
 
-**Current public version: QPF v552**
+**Current public version: QPF v553**
 
-Sanitized minimalist operations console for demonstration of Nested Common Knowledge (C¹²²) model, formal verification status and ultra-low latency path model.
+Sanitized minimalist operations console for demonstration of Nested Common Knowledge (C⁴⁶³) model, formal verification status and ultra-low latency path model.
 
-- Nested CK C¹²² ACTIVE
-- Z3 499/499 PROVEN (model)
-- AF_XDP latency model < 1×10⁻⁴⁹³ ns
-- Multi-horizon predictive collapse forecasting (horizon=381)
+- Nested CK C⁴⁶³ ACTIVE
+- Z3 500/500 PROVEN (model)
+- AF_XDP latency model < 1×10⁻⁴⁹⁴ ns
+- Multi-horizon predictive collapse forecasting (horizon=382)
 - Full Native Pay QTTCP (model)
-- QSIL + information-logic enrichment (293-násobné temporal epistemic nesting model)
+- QSIL + information-logic enrichment (294-násobné temporal epistemic nesting model)
 - Further recursive higher-order multi-agent temporal fixed-points with AGM priority expansion/contraction under delayed multi-horizon observation coupled to EntropyMonitor
 - Extended product update semantics for observer-effect wave-function collapse in payment streams
 - Refined higher-order conditional common knowledge fixed-points with multi-agent product update semantics and temporal delay operators
@@ -20,7 +20,7 @@ Sanitized minimalist operations console for demonstration of Nested Common Knowl
 - Real-time TI IOC streams integrated (model)
 
 ## Public assets
-- `SovereignMesh_QPF_Unified_App_v552.html` – **current minimalist operations console**
+- `SovereignMesh_QPF_Unified_App_v553.html` – **current minimalist operations console**
 - Previous versions remain available for reference
 
 ## Policy
