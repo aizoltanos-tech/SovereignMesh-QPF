@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SovereignMesh-Pay QPF v571 – Zero-Trust Mesh &amp; QTTCP Demonstrator</title>
+<style>
+:root {
+  --bg: #020617; --card: #0f172a; --border: #1e293b; --cyan: #22d3ee; --purple: #a855f7;
+  --emerald: #34d399; --amber: #f59e0b; --rose: #f43f5e; --text: #f1f5f9; --muted: #94a3b8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+header { border-bottom: 1px solid var(--border); background: rgba(15,23,42,.85); backdrop-filter: blur(12px); padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-badge { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #0891b2, #7c3aed); display: grid; place-items: center; box-shadow: 0 0 20px rgba(34,211,238,.25); }
+h1 { font-size: 1.15rem; font-weight: 700; background: linear-gradient(90deg, #22d3ee, #c4b5fd, #34d399); -webkit-background-clip: text; color: transparent; letter-spacing: .02em; }
+.sub { font-size: .7rem; color: var(--muted); margin-top: 2px; }
+.tabs { display: flex; gap: 4px; background: #0f172a; padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+.tab { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; font-size: .75rem; font-weight: 600; color: var(--muted); cursor: pointer; border: 1px solid transparent; transition: .15s; }
+.tab:hover { color: var(--text); background: #1e293b; }
+.tab.active { background: linear-gradient(90deg, rgba(34,211,238,.15), rgba(168,85,247,.12)); color: var(--cyan); border-color: rgba(34,211,238,.35); }
+button.ctrl { display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 10px; font-size: .75rem; font-weight: 600; border: 1px solid; cursor: pointer; }
+button.ctrl.run { background: rgba(52,211,153,.1); border-color: rgba(52,211,153,.35); color: #34d399; }
+button.ctrl.pause { background: rgba(245,158,11,.1); border-color: rgba(245,158,11,.35); color: #fbbf24; }
+main { max-width: 1200px; margin: 0 auto; padding: 20px; display: grid; gap: 18px; }
+.panel { background: rgba(15,23,42,.9); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+.panel h2 { font-size: .9rem; font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.panel p.desc { font-size: .72rem; color: var(--muted); margin-bottom: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.metric-card { background: #0f172a; border: 1px solid var(--border); border-radius: 14px; padding: 14px; position: relative; overflow: hidden; }
+.metric-card .label { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+.metric-card .value { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.metric-card .value.cyan { color: var(--cyan); } .metric-card .value.purple { color: var(--purple); }
+.metric-card .value.emerald { color: var(--emerald); } .metric-card .value.rose { color: var(--rose); }
+.metric-card .hint { font-size: .65rem; color: var(--muted); margin-top: 6px; display: flex; align-items: center; gap: 4px; }
+.proto-btn { text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: #020617; cursor: pointer; transition: .15s; }
+.proto-btn:hover { border-color: #334155; }
+.proto-btn.active { background: #1e293b; border-color: rgba(34,211,238,.55); box-shadow: 0 0 0 1px rgba(34,211,238,.25); }
+.proto-btn .name { font-size: .78rem; font-weight: 700; color: var(--text); display: flex; justify-content: space-between; }
+.proto-btn .meta { font-size: .65rem; color: var(--muted); margin-top: 4px; display: flex; justify-content: space-between; }
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.slider-row { display: flex; flex-direction: column; gap: 4px; }
+.slider-row label { font-size: .72rem; color: var(--muted); display: flex; justify-content: space-between; }
+.slider-row input[type=range] { width: 100%; accent-color: var(--cyan); height: 6px; }
+.attack-btn { width: 100%; padding: 10px; border-radius: 12px; font-size: .75rem; font-weight: 600; border: 1px solid; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.attack-btn.off { background: #1e293b; border-color: var(--border); color: var(--muted); }
+.attack-btn.on { background: rgba(244,63,94,.15); border-color: rgba(244,63,94,.45); color: #fda4af; box-shadow: 0 0 16px rgba(244,63,94,.15); }
+canvas { width: 100%; height: 220px; display: block; background: #020617; border-radius: 12px; border: 1px solid var(--border); }
+.chart-bars { height: 160px; display: flex; align-items: flex-end; gap: 6px; padding: 8px 4px 0; border-bottom: 1px solid var(--border); }
+.chart-col { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 100%; position: relative; }
+.bar { width: 28%; border-radius: 3px 3px 0 0; transition: height .4s; }
+.bar.tcp { background: rgba(245,158,11,.75); }
+.bar.wt { background: rgba(6,182,212,.75); }
+.bar.qttcp { background: rgba(168,85,247,.9); box-shadow: 0 0 10px rgba(168,85,247,.35); }
+.legend { display: flex; justify-content: center; gap: 20px; font-size: .7rem; color: var(--muted); margin-top: 10px; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.stream-box { background: #020617; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+.stream-item { padding: 10px; background: #0f172a; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 8px; }
+.stream-item .top { display: flex; justify-content: space-between; font-size: .75rem; margin-bottom: 6px; }
+.progress { height: 6px; background: #1e293b; border-radius: 99px; overflow: hidden; }
+.progress > i { display: block; height: 100%; transition: width .3s; }
+.note { font-size: .72rem; padding: 10px; border-radius: 10px; margin-top: 10px; line-height: 1.45; }
+.note.amber { background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.25); color: #fde68a; }
+.note.purple { background: rgba(168,85,247,.08); border: 1px solid rgba(168,85,247,.25); color: #e9d5ff; }
+.log-area { background: #020617; border: 1px solid var(--border); border-radius: 12px; padding: 12px; height: 340px; overflow-y: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .7rem; }
+.log-entry { padding: 8px; background: #0f172a; border: 1px solid #1e293b; border-radius: 8px; margin-bottom: 6px; }
+.log-entry .head { display: flex; justify-content: space-between; color: var(--cyan); font-weight: 600; margin-bottom: 4px; }
+.log-entry .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 4px; font-size: .65rem; color: var(--muted); background: #020617; padding: 6px; border-radius: 6px; }
+.code-pre { background: #020617; border: 1px solid var(--border); border-radius: 12px; padding: 14px; overflow-x: auto; font-family: ui-monospace, Menlo, monospace; font-size: .72rem; color: #67e8f9; line-height: 1.5; white-space: pre; }
+.lang-tabs { display: flex; gap: 6px; }
+.lang-tabs button { padding: 6px 12px; border-radius: 8px; font-size: .72rem; font-weight: 600; border: 1px solid transparent; cursor: pointer; background: transparent; color: var(--muted); }
+.lang-tabs button.active { background: rgba(34,211,238,.12); color: var(--cyan); border-color: rgba(34,211,238,.35); }
+.trigger-btn { padding: 7px 12px; border-radius: 10px; font-size: .72rem; font-weight: 600; border: 1px solid; cursor: pointer; }
+.trigger-btn.pay { background: rgba(34,211,238,.12); border-color: rgba(34,211,238,.4); color: #67e8f9; }
+.trigger-btn.kyc { background: rgba(168,85,247,.12); border-color: rgba(168,85,247,.4); color: #d8b4fe; }
+.footer { text-align: center; font-size: .68rem; color: var(--muted); padding: 16px; border-top: 1px solid var(--border); margin-top: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-badge">🛡️</div>
+    <div>
+      <h1>SovereignMesh-Pay QPF v571</h1>
+      <div class="sub">Zero-Trust Sovereign Mesh · QTP/QTTCP + QSIL · Prediktivní firewall pro platební infrastrukturu</div>
+    </div>
+  </div>
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-tab="dashboard">Dashboard &amp; Mesh</div>
+    <div class="tab" data-tab="hol">HoL Blocking Demo</div>
+    <div class="tab" data-tab="logs">QSIL Telemetry Logs</div>
+    <div class="tab" data-tab="code">Code &amp; Specs</div>
+  </div>
+  <button class="ctrl run" id="btnRun" onclick="toggleRun()">⏸ Simulation Active</button>
+</header>
+
+<main>
+  <!-- Control Bar -->
+  <div class="panel">
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;justify-content:space-between">
+      <div style="flex:1;min-width:260px">
+        <div style="font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Protocol Infrastructure Mode</div>
+        <div class="grid3" id="protoSelector"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;min-width:280px;border-left:1px solid var(--border);padding-left:18px">
+        <div class="slider-row">
+          <label>Simulated Packet Loss: <strong id="lossVal" style="color:var(--cyan)">5%</strong></label>
+          <input type="range" min="0" max="25" value="5" id="lossSlider"/>
+        </div>
+        <div class="slider-row">
+          <label>Latency Spike Jitter: <strong id="spikeVal" style="color:var(--cyan)">+0 ms</strong></label>
+          <input type="range" min="0" max="150" value="0" id="spikeSlider"/>
+        </div>
+        <div>
+          <button class="attack-btn off" id="attackBtn" onclick="toggleAttack()">⚠ Simulate Intercept Attack</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="view-dashboard">
+    <div class="grid4" id="metrics"></div>
+    <div class="panel" style="margin-top:14px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
+        <div>
+          <h2>📡 Animated Network Topology Mesh (ZTSM Sidecar Overlay)</h2>
+          <p class="desc">Live packet streams across PQC Sidecar Gateways a DID Nodes</p>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="trigger-btn pay" onclick="triggerTx('INSTANT_PAYMENT')">+ Trigger Payment</button>
+          <button class="trigger-btn kyc" onclick="triggerTx('KYC_VERIFY')">+ Trigger e-KYC</button>
+        </div>
+      </div>
+      <canvas id="meshCanvas"></canvas>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h2>📊 Live Latency Comparison: Legacy TCP vs WebTransport vs QTTCP</h2>
+      <div class="chart-bars" id="chartBars"></div>
+      <div class="legend">
+        <span><i style="width:12px;height:12px;background:#f59e0b;border-radius:2px;display:inline-block"></i> TCP/TLS</span>
+        <span><i style="width:12px;height:12px;background:#06b6d4;border-radius:2px;display:inline-block"></i> WebTransport</span>
+        <span><i style="width:12px;height:12px;background:#a855f7;border-radius:2px;display:inline-block"></i> <strong style="color:#e2e8f0">QTTCP + QSIL</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOL -->
+  <div id="view-hol" style="display:none">
+    <div class="panel">
+      <h2>📦 Head-of-Line (HoL) Blocking Visualizer</h2>
+      <p class="desc">Porovnání vlivu packet loss na Legacy TCP (single pipe) vs QTTCP/QUIC izolované streamy.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:12px">
+        <div class="stream-box">
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px">
+            <div><div style="font-size:.8rem;font-weight:700;color:#fbbf24">Legacy TCP / TLS 1.3</div><div style="font-size:.65rem;color:var(--muted)">Single Sequential Transport Queue</div></div>
+            <span style="font-size:.6rem;padding:2px 8px;border-radius:6px;background:rgba(245,158,11,.12);color:#fbbf24;border:1px solid rgba(245,158,11,.25)">Shared Pipe</span>
+          </div>
+          <div id="tcpStreams"></div>
+          <div class="note amber">⚠ <strong>HoL Effect:</strong> Packet loss na Audit Log zastaví Payment stream, dokud není paket retransmitován.</div>
+        </div>
+        <div class="stream-box">
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px">
+            <div><div style="font-size:.8rem;font-weight:700;color:#c084fc">QTTCP / QUIC Multiplexed Mesh</div><div style="font-size:.65rem;color:var(--muted)">Independent Cryptographic Streams</div></div>
+            <span style="font-size:.6rem;padding:2px 8px;border-radius:6px;background:rgba(168,85,247,.12);color:#c084fc;border:1px solid rgba(168,85,247,.25)">Isolated Pipes</span>
+          </div>
+          <div id="quicStreams"></div>
+          <div class="note purple">⚡ <strong>Stream Isolation:</strong> Packet loss na Audit Stream má 0 % dopad na Payment Stream.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGS -->
+  <div id="view-logs" style="display:none">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h2>🖥 Live QTP/QTTCP QSIL Packet Stream</h2>
+        <span style="font-size:.7rem;color:var(--muted);font-family:monospace" id="logCount">0 frames</span>
+      </div>
+      <div class="log-area" id="logArea"><div style="text-align:center;color:var(--muted);padding:40px 0">Listening for incoming QSIL packets…</div></div>
+    </div>
+  </div>
+
+  <!-- CODE -->
+  <div id="view-code" style="display:none">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+        <h2>💻 Runnable Conceptual Implementation</h2>
+        <div class="lang-tabs">
+          <button class="active" id="langTs" onclick="setLang('ts')">TypeScript Spec</button>
+          <button id="langRust" onclick="setLang('rust')">Rust Sidecar Engine</button>
+        </div>
+      </div>
+      <pre class="code-pre" id="codeBlock"></pre>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  SovereignMesh-Pay QPF v571 · Prediktivní zero-trust mesh pro platební infrastrukturu · PQC Hybrid · QSIL Epistemic/Deontic · AF_XDP model · © 2026
+</footer>
+
+<script>
+const PROTOCOLS = {
+  TCP: { id:'TCP', name:'Legacy TCP / TLS 1.3', holBlocking:true, pqc:false, baseLatency:85, color:'#f59e0b' },
+  WEBTRANSPORT: { id:'WEBTRANSPORT', name:'SovereignMesh WebTransport (UDP)', holBlocking:false, pqc:true, baseLatency:22, color:'#06b6d4' },
+  QTTCP: { id:'QTTCP', name:'QTP / QTTCP + QSIL (Quantum Mesh)', holBlocking:false, pqc:true, quantum:true, baseLatency:8, color:'#a855f7' }
+};
+
+const SAMPLE = {
+  ts: `// SovereignMesh-Pay: QTTCP Packet Parser with QSIL Logic
+import { Kyber1024, EpistemicVerifier, DeonticEngine } from '@sovereign-mesh/crypto';
+
+export interface QSILHeader {
+  version: number;
+  quantumEntanglementHash: string;
+  pqcKyberSignature: Uint8Array;
+  epistemicState: { proofOfKnowledgeHash: string; originNonce: string; };
+  deonticRules: string[]; // e.g. ["MUST_ALLOW_T_PLUS_1", "DENY_IF_FRAUD_RISK_GT_80"]
+  shannonEntropyRatio: number;
+}
+
+export class QTTCPPacketHandler {
+  private epistemic = new EpistemicVerifier();
+  private deontic = new DeonticEngine();
+
+  async processIncomingPacket(rawBuffer: ArrayBuffer): Promise<boolean> {
+    const packet = this.parseQTTCP(rawBuffer);
+    // 1. Post-Quantum Cryptography Verification (ML-KEM / Kyber)
+    const isSignatureValid = await Kyber1024.verify(packet.payload, packet.header.pqcKyberSignature);
+    if (!isSignatureValid) throw new Error("PQC Validation Failed");
+    // 2. QSIL Epistemic Verification (Knowledge state proof)
+    const possessesPriorState = this.epistemic.verifyProof(packet.header.epistemicState);
+    if (!possessesPriorState) return false;
+    // 3. Deontic Policy Engine (Formal Logic Evaluation)
+    return this.deontic.evaluate(packet.header.deonticRules, packet.payload);
+  }
+}`,
+  rust: `// QTTCP Sidecar Gateway Engine (Rust)
+use pqcrypto_traits::sign::*;
+use pqcrypto_kyber::kyber1024::*;
+use serde::{Deserialize, Serialize};
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct QSILPayload {
+    pub transaction_id: String,
+    pub amount_micro_cents: u64,
+    pub epistemic_proof: Vec<u8>,
+    pub deontic_policy_id: u32,
+    pub shannon_entropy: f32,
+}
+
+pub struct QTTCPStreamMultiplexer {
+    active_streams: std::collections::HashMap<u32, tokio::sync::mpsc::Sender<QSILPayload>>,
+}
+
+impl QTTCPStreamMultiplexer {
+    pub async fn route_payload_without_hol_blocking(
+        &mut self, stream_id: u32, payload: QSILPayload
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        // Direct stream isolation eliminates Head-of-Line blocking
+        if let Some(tx) = self.active_streams.get(&stream_id) {
+            tx.send(payload).await?;
+            Ok(())
+        } else {
+            Err("Stream ID invalid".into())
+        }
+    }
+}`
+};
+
+let selectedProtocol = 'QTTCP';
+let packetLoss = 5;
+let latencySpike = 0;
+let eavesdropping = false;
+let isRunning = true;
+let codeLang = 'ts';
+let logs = [];
+let metricsHistory = [
+  { time:'12:00:01', tcpLat:92, wtLat:24, qttcpLat:9, tps:1250 },
+  { time:'12:00:02', tcpLat:110, wtLat:26, qttcpLat:8, tps:1320 },
+  { time:'12:00:03', tcpLat:88, wtLat:22, qttcpLat:10, tps:1410 },
+  { time:'12:00:04', tcpLat:95, wtLat:25, qttcpLat:7, tps:1380 },
+  { time:'12:00:05', tcpLat:140, wtLat:28, qttcpLat:9, tps:1290 }
+];
+let current = { latency:8, throughput:1450, entropyRatio:0.38, qsilCompliance:99.98, pqcHandshakeTime:1.2, packetsDropped:0 };
+let tcpStreams = [
+  { id:1, type:'Payment', status:'OK', blocked:false, progress:60 },
+  { id:2, type:'Audit Log', status:'OK', blocked:false, progress:40 },
+  { id:3, type:'KYC Verification', status:'OK', blocked:false, progress:80 }
+];
+let quicStreams = [
+  { id:1, type:'Payment Stream', status:'OK', blocked:false, progress:60 },
+  { id:2, type:'Audit Stream', status:'OK', blocked:false, progress:40 },
+  { id:3, type:'KYC Stream', status:'OK', blocked:false, progress:80 }
+];
+
+// Tabs
+document.querySelectorAll('.tab').forEach(t => {
+  t.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    ['dashboard','hol','logs','code'].forEach(v => {
+      document.getElementById('view-'+v).style.display = (t.dataset.tab === v) ? 'block' : 'none';
+    });
+  };
+});
+
+function toggleRun() {
+  isRunning = !isRunning;
+  const b = document.getElementById('btnRun');
+  b.textContent = isRunning ? '⏸ Simulation Active' : '▶ Paused';
+  b.className = 'ctrl ' + (isRunning ? 'run' : 'pause');
+}
+
+function toggleAttack() {
+  eavesdropping = !eavesdropping;
+  const b = document.getElementById('attackBtn');
+  b.className = 'attack-btn ' + (eavesdropping ? 'on' : 'off');
+  b.textContent = eavesdropping ? '⚠ Quantum Eavesdropper ACTIVE' : '⚠ Simulate Intercept Attack';
+}
+
+function setLang(l) {
+  codeLang = l;
+  document.getElementById('langTs').classList.toggle('active', l==='ts');
+  document.getElementById('langRust').classList.toggle('active', l==='rust');
+  document.getElementById('codeBlock').textContent = SAMPLE[l];
+}
+
+function triggerTx(type) {
+  const entropy = current.entropyRatio;
+  const newLog = {
+    id: Math.random().toString(36).slice(2,11),
+    timestamp: new Date().toISOString().substring(11,23),
+    protocol: selectedProtocol,
+    txType: type,
+    latency: current.latency,
+    entropyCompression: Math.round((1-entropy)*100) + '%',
+    qsilPayload: {
+      epistemicProof: '0xMANUAL_EXEC_' + Math.random().toString(16).slice(2,8),
+      deonticPolicy: 'DIRECT_USER_INITIATED',
+      kyberStatus: 'PQC_SECURE_VERIFIED',
+      shannonEntropy: entropy.toFixed(2)
+    }
+  };
+  logs.unshift(newLog);
+  if (logs.length > 30) logs.pop();
+  renderLogs();
+}
+
+// Protocol selector
+function renderProtos() {
+  const el = document.getElementById('protoSelector');
+  el.innerHTML = Object.values(PROTOCOLS).map(p => `
+    <button class="proto-btn ${selectedProtocol===p.id?'active':''}" onclick="selectProto('${p.id}')">
+      <div class="name">${p.name}<span class="dot" style="background:${p.color}"></span></div>
+      <div class="meta"><span>Base: ~${p.baseLatency}ms</span><span>${p.pqc?'PQC Hybrid':'No PQC'}</span></div>
+    </button>`).join('');
+}
+function selectProto(id) { selectedProtocol = id; renderProtos(); }
+
+document.getElementById('lossSlider').oninput = e => {
+  packetLoss = +e.target.value;
+  document.getElementById('lossVal').textContent = packetLoss + '%';
+};
+document.getElementById('spikeSlider').oninput = e => {
+  latencySpike = +e.target.value;
+  document.getElementById('spikeVal').textContent = '+' + latencySpike + ' ms';
+};
+
+function renderMetrics() {
+  const m = current;
+  document.getElementById('metrics').innerHTML = `
+    <div class="metric-card"><div class="label">Transaction Latency</div><div class="value cyan">${m.latency} <span style="font-size:.7rem;color:var(--muted)">ms</span></div><div class="hint">⚡ Zero HoL Blocking</div></div>
+    <div class="metric-card"><div class="label">Network Throughput</div><div class="value purple">${m.throughput} <span style="font-size:.7rem;color:var(--muted)">tx/sec</span></div><div class="hint">P2P Sidecar Multiplexing</div></div>
+    <div class="metric-card"><div class="label">QSIL Compression Ratio</div><div class="value emerald">${Math.round((1-m.entropyRatio)*100)}%</div><div class="hint">Shannon Entropy Minimization</div></div>
+    <div class="metric-card"><div class="label">Deontic Logic Compliance</div><div class="value ${m.qsilCompliance<90?'rose':'cyan'}">${m.qsilCompliance}%</div><div class="hint">✓ Epistemic Verified</div></div>`;
+}
+
+function renderChart() {
+  const maxL = 200;
+  document.getElementById('chartBars').innerHTML = metricsHistory.map(item => `
+    <div class="chart-col">
+      <div class="bar tcp" style="height:${Math.min(100,(item.tcpLat/maxL)*100)}%"></div>
+      <div class="bar wt" style="height:${Math.min(100,(item.wtLat/maxL)*100)}%"></div>
+      <div class="bar qttcp" style="height:${Math.min(100,(item.qttcpLat/maxL)*100)}%"></div>
+    </div>`).join('');
+}
+
+function renderStreams() {
+  document.getElementById('tcpStreams').innerHTML = tcpStreams.map(s => `
+    <div class="stream-item">
+      <div class="top"><span style="font-weight:600">${s.type}</span><span style="font-family:monospace;font-size:.65rem;color:${s.blocked?'#fb7185':'#34d399'}">${s.status}</span></div>
+      <div class="progress"><i style="width:${s.blocked?100:s.progress}%;background:${s.blocked?'#f43f5e':'#f59e0b'}"></i></div>
+    </div>`).join('');
+  document.getElementById('quicStreams').innerHTML = quicStreams.map(s => `
+    <div class="stream-item">
+      <div class="top"><span style="font-weight:600">${s.type}</span><span style="font-family:monospace;font-size:.65rem;color:${s.blocked?'#fbbf24':'#34d399'}">${s.status}</span></div>
+      <div class="progress"><i style="width:${s.progress}%;background:${s.blocked?'#f59e0b':'#a855f7'}"></i></div>
+    </div>`).join('');
+}
+
+function renderLogs() {
+  document.getElementById('logCount').textContent = `Showing last ${logs.length} telemetry frames`;
+  const area = document.getElementById('logArea');
+  if (!logs.length) {
+    area.innerHTML = '<div style="text-align:center;color:var(--muted);padding:40px 0">Listening for incoming QSIL packets…</div>';
+    return;
+  }
+  area.innerHTML = logs.map(l => `
+    <div class="log-entry">
+      <div class="head"><span>[${l.timestamp}] ${l.protocol} :: ${l.txType}</span><span style="color:var(--muted)">Latency: <strong style="color:#e2e8f0">${l.latency}ms</strong></span></div>
+      <div class="grid">
+        <div><span style="color:#64748b">Epistemic:</span> ${l.qsilPayload.epistemicProof}</div>
+        <div><span style="color:#64748b">Deontic Rule:</span> ${l.qsilPayload.deonticPolicy}</div>
+        <div><span style="color:#64748b">Kyber PQC:</span> <span style="color:${l.qsilPayload.kyberStatus.includes('BLOCKED')?'#fb7185':'#34d399'}">${l.qsilPayload.kyberStatus}</span></div>
+        <div><span style="color:#64748b">Entropy Comp:</span> ${l.entropyCompression}</div>
+      </div>
+    </div>`).join('');
+}
+
+// Mesh canvas
+const canvas = document.getElementById('meshCanvas');
+const ctx = canvas.getContext('2d');
+const nodes = [
+  { id:'client', label:'Client App', x:0.15, y:0.5, type:'terminal' },
+  { id:'sidecarA', label:'Sidecar Gateway A (DID)', x:0.4, y:0.3, type:'gateway' },
+  { id:'sidecarB', label:'Sidecar Gateway B (PQC)', x:0.6, y:0.7, type:'gateway' },
+  { id:'ledger', label:'Bank Ledger Node', x:0.85, y:0.5, type:'ledger' }
+];
+let packets = [];
+function resizeCanvas() {
+  canvas.width = canvas.parentElement.clientWidth;
+  canvas.height = 220;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function drawMesh() {
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0,0,w,h);
+  const conns = [[0,1],[0,2],[1,3],[2,3],[1,2]];
+  ctx.lineWidth = 1.5;
+  conns.forEach(([i,j]) => {
+    const n1 = nodes[i], n2 = nodes[j];
+    ctx.beginPath();
+    ctx.moveTo(n1.x*w, n1.y*h);
+    ctx.lineTo(n2.x*w, n2.y*h);
+    ctx.strokeStyle = selectedProtocol==='QTTCP' ? 'rgba(168,85,247,.3)' : selectedProtocol==='WEBTRANSPORT' ? 'rgba(6,182,212,.3)' : 'rgba(245,158,11,.2)';
+    ctx.setLineDash(selectedProtocol==='QTTCP' ? [4,4] : []);
+    ctx.stroke();
+  });
+  ctx.setLineDash([]);
+  if (Math.random() < 0.08) {
+    const route = Math.random() > 0.5 ? [0,1,3] : [0,2,3];
+    packets.push({ route, step:0, progress:0, speed: selectedProtocol==='QTTCP'?0.04 : selectedProtocol==='WEBTRANSPORT'?0.025 : 0.012 });
+  }
+  packets.forEach((p, idx) => {
+    p.progress += p.speed;
+    if (p.progress >= 1) { p.progress = 0; p.step++; }
+    if (p.step >= p.route.length-1) { packets.splice(idx,1); return; }
+    const s = nodes[p.route[p.step]], e = nodes[p.route[p.step+1]];
+    const x = (s.x + (e.x-s.x)*p.progress)*w;
+    const y = (s.y + (e.y-s.y)*p.progress)*h;
+    ctx.beginPath();
+    ctx.arc(x,y, selectedProtocol==='QTTCP'?6:4, 0, Math.PI*2);
+    ctx.fillStyle = PROTOCOLS[selectedProtocol].color;
+    ctx.shadowBlur = 10; ctx.shadowColor = PROTOCOLS[selectedProtocol].color;
+    ctx.fill(); ctx.shadowBlur = 0;
+  });
+  nodes.forEach(n => {
+    const nx = n.x*w, ny = n.y*h;
+    ctx.beginPath(); ctx.arc(nx,ny,16,0,Math.PI*2);
+    ctx.fillStyle = '#0f172a';
+    ctx.strokeStyle = n.type==='ledger' ? '#10b981' : n.type==='terminal' ? '#3b82f6' : '#8b5cf6';
+    ctx.lineWidth = 2; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#f8fafc'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(n.label, nx, ny+32);
+  });
+  requestAnimationFrame(drawMesh);
+}
+drawMesh();
+
+// Simulator loop
+setInterval(() => {
+  if (!isRunning) return;
+  const proto = PROTOCOLS[selectedProtocol];
+  let calcLat = proto.baseLatency + latencySpike;
+  if (proto.holBlocking && packetLoss > 0) calcLat += Math.pow(packetLoss, 1.6) * 12;
+  else calcLat += packetLoss * 0.8;
+  calcLat += Math.floor(Math.random()*4)-2;
+  calcLat = Math.max(4, Math.round(calcLat));
+  let baseTps = selectedProtocol==='QTTCP' ? 1800 : selectedProtocol==='WEBTRANSPORT' ? 1400 : 800;
+  let calcTps = Math.max(100, Math.round(baseTps - packetLoss*25 - latencySpike*2 + (Math.random()*60-30)));
+  const entropy = selectedProtocol==='QTTCP' ? 0.35 + Math.random()*0.05 : 0.88;
+  const compliance = eavesdropping && selectedProtocol!=='QTTCP' ? 84.2 : 99.99;
+  current = {
+    latency: calcLat, throughput: calcTps, entropyRatio: +entropy.toFixed(2),
+    qsilCompliance: +compliance.toFixed(2),
+    pqcHandshakeTime: selectedProtocol==='QTTCP'?0.8 : selectedProtocol==='WEBTRANSPORT'?1.5 : 12.4,
+    packetsDropped: Math.floor((packetLoss/100)*calcTps)
+  };
+  const now = new Date().toTimeString().split(' ')[0];
+  metricsHistory.push({
+    time: now,
+    tcpLat: Math.round(PROTOCOLS.TCP.baseLatency + Math.pow(packetLoss,1.6)*12 + latencySpike),
+    wtLat: Math.round(PROTOCOLS.WEBTRANSPORT.baseLatency + packetLoss*0.8 + latencySpike),
+    qttcpLat: Math.round(PROTOCOLS.QTTCP.baseLatency + packetLoss*0.5 + latencySpike),
+    tps: calcTps
+  });
+  if (metricsHistory.length > 12) metricsHistory.shift();
+  if (Math.random() > 0.4) {
+    const types = ['INSTANT_PAYMENT','KYC_VERIFY','CLEARING_SETTLEMENT'];
+    const txType = types[Math.floor(Math.random()*types.length)];
+    logs.unshift({
+      id: Math.random().toString(36).slice(2,11),
+      timestamp: new Date().toISOString().substring(11,23),
+      protocol: selectedProtocol, txType, latency: calcLat,
+      entropyCompression: Math.round((1-entropy)*100)+'%',
+      qsilPayload: {
+        epistemicProof: '0x'+Math.random().toString(16).slice(2,10)+'...OK',
+        deonticPolicy: 'MUST_VALIDATE_T_PLUS_1',
+        kyberStatus: eavesdropping ? 'ATTEMPTED_INTERCEPT_BLOCKED' : 'PQC_SECURE',
+        shannonEntropy: entropy.toFixed(2)
+      }
+    });
+    if (logs.length > 28) logs.pop();
+  }
+  if (packetLoss > 0 && Math.random() < packetLoss/30) {
+    tcpStreams = tcpStreams.map(s => s.id===2 ? {...s, blocked:true, status:'BLOCKED (Loss)'} : s);
+  } else {
+    tcpStreams = tcpStreams.map(s => ({...s, blocked:false, status:'OK'}));
+  }
+  quicStreams = quicStreams.map(s => {
+    const isLoss = Math.random() < packetLoss/100;
+    return {...s, blocked:isLoss, status: isLoss ? 'RETRANSMITTING_ISOLATED' : 'OK'};
+  });
+  renderMetrics(); renderChart(); renderStreams(); renderLogs();
+}, 800);
+
+// Init
+renderProtos(); renderMetrics(); renderChart(); renderStreams(); setLang('ts');
+</script>
+</body>
+</html>
