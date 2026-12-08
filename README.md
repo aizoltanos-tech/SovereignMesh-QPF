@@ -12,7 +12,7 @@ No internal algorithms, protocols, or source engines in this repository.
 
 Deploy and internal components are managed offline / private.
 
-Version tag: **v672** (Quantum Channel Capacity Multipartite Fisher Mutual Adaptive Mesh Feedback – QCCMFMAMF + Untricenuple+++ Hybrid Purification Loop with multipartite channel capacity enrichment + full informational logic stack from quantum entanglement).
+Version tag: **v686** (Multipartite Quantum Fisher Information Relative Entropy Adaptive Mesh Feedback – MQFIREAMF + Rényi–Holevo–Petz Hybrid Purification Loop with multipartite discord enrichment + full informational logic stack from quantum entanglement).
 
-Official protocol: SovereignMesh_Pay_QPF_v672_Uredni_Protokol_QTP_QSIL.pdf (private/offline).
-Daemon + USB: sovereignmesh_firewall_v672.py + install_usb_v672.sh (deployable on commercial Linux).
+Official protocol: SovereignMesh_Pay_QPF_v686_Uredni_Protokol_QTP_QSIL.pdf (private/offline).
+Daemon + USB: sovereignmesh_firewall_v686.py + install_usb_v686.sh (deployable on commercial Linux).
