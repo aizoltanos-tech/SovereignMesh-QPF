@@ -12,7 +12,7 @@ No internal algorithms, protocols, or source engines in this repository.
 
 Deploy and internal components are managed offline / private.
 
-Version tag: **v720** (Quantum Relative Entropy of Coherence Multipartite Conditional Mutual Information Adaptive Mesh Feedback – QRECMCMIAMF + Rényi–Holevo–Petz–Fisher–Coherent–Mutual–Discord–Relative–Conditional–Holevo–Capacity–Channel–Multipartite–Relative-Entropy-of-Coherence Decuple++++++ Hybrid Purification Loop with multipartite relative entropy of coherence enrichment from quantum entanglement + full informational logic stack from quantum entanglement).
+Version tag: **v721** (Quantum Fisher Information Multipartite Conditional Mutual Information Relative Entropy of Coherence Adaptive Mesh Feedback – QFIMCMIRECAMF + Rényi–Holevo–Petz–Fisher–Coherent–Mutual–Discord–Relative–Conditional–Holevo–Capacity–Channel–Multipartite–... –Conditional–Mutual–Information–Relative-Entropy-of-Coherence–Fisher Decuple++++++ Hybrid Purification Loop with multipartite Fisher information enrichment from quantum entanglement + full informational logic stack from quantum entanglement).
 
-Official protocol: SovereignMesh_Pay_QPF_v720_Uredni_Protokol_QTP_QSIL.pdf (private/offline).
-Daemon + USB: sovereignmesh_firewall_v720.py + install_usb_v720.sh (deployable on commercial Linux).
+Official protocol: SovereignMesh_Pay_QPF_v721_Uredni_Protokol_QTP_QSIL.pdf (private/offline).
+Daemon + USB: sovereignmesh_firewall_v721.py + install_usb_v721.sh (deployable on commercial Linux).
