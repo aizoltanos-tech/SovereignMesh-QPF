@@ -12,7 +12,7 @@ No internal algorithms, protocols, or source engines in this repository.
 
 Deploy and internal components are managed offline / private.
 
-Version tag: **v710** (Quantum Mutual Information Multipartite Conditional Relative Entropy of Coherence Adaptive Mesh Feedback – QMIMMRECAMF + Rényi–Holevo–Petz–Fisher–Coherent–Mutual–Discord–Relative–Conditional–Holevo–Capacity–Channel–Multipartite–Discord–Conditional–Fisher–Coherence–Entropy–Capacity–Mutual–Relative–Entropy–Conditional–Relative-Entropy-of-Coherence–Multipartite–Relative-Entropy-of-Coherence–Conditional-Mutual-Information–Multipartite–Mutual-Information–Mutual-Information Duovicenuple+++++ Hybrid Purification Loop with multipartite mutual information enrichment from quantum entanglement + full informational logic stack from quantum entanglement).
+Version tag: **v717** (Quantum Relative Entropy of Coherence Multipartite Mutual Information Discord Adaptive Mesh Feedback – QRECMIMDAMF + Rényi–Holevo–Petz–Fisher–Coherent–Mutual–Discord–Relative–Conditional–Holevo–Capacity–Channel–Multipartite–... –Relative-Entropy-of-Coherence–Multipartite–Mutual-Information–Discord Septuple++++++ Hybrid Purification Loop with multipartite relative entropy of coherence + mutual information + discord enrichment from quantum entanglement + full informational logic stack from quantum entanglement).
 
-Official protocol: SovereignMesh_Pay_QPF_v710_Uredni_Protokol_QTP_QSIL.pdf (private/offline).
-Daemon + USB: sovereignmesh_firewall_v710.py + install_usb_v710.sh (deployable on commercial Linux).
+Official protocol: SovereignMesh_Pay_QPF_v717_Uredni_Protokol_QTP_QSIL.pdf (private/offline).
+Daemon + USB: sovereignmesh_firewall_v717.py + install_usb_v717.sh (deployable on commercial Linux).
