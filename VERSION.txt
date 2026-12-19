@@ -1,3 +1,1 @@
-v809
-MQFICMIRECAMF + multipartite Fisher information + multipartite conditional mutual information enrichment
-Target latency <30 µs
+v821
